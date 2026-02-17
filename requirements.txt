@@ -1,0 +1,76 @@
+# ─── DERIVERSE ANALYTICS PRO — REQUIREMENTS ──────────────────────────────────
+# Everything you need to build and run this project.
+#
+# This is a JavaScript/React project. Dependencies are managed by npm,
+# not pip. This file documents what you need at each layer.
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# SYSTEM REQUIREMENTS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# Node.js >= 18.0.0          https://nodejs.org/
+# npm >= 9.0.0               (bundled with Node.js)
+# Modern browser             (Chrome 90+, Firefox 90+, Safari 15+, Edge 90+)
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# RUNTIME DEPENDENCIES (production)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# react@^19.2.0              Core UI library
+# react-dom@^19.2.0          React DOM renderer
+
+# That's it. No other runtime dependencies.
+# All charts, state management, formatting, theming, and wallet logic
+# are built from scratch using only React.
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# DEV DEPENDENCIES (development / build only)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# vite@^7.3.1                Build tool and dev server
+# @vitejs/plugin-react@^5.1  React Fast Refresh for Vite
+# eslint@^9.39               Code linting
+# eslint-plugin-react-hooks  Lint rules for React hooks
+# eslint-plugin-react-refresh Lint rules for hot reload
+# globals@^16.5              Global variable definitions for ESLint
+# @types/react@^19.2         TypeScript type definitions (IDE support)
+# @types/react-dom@^19.2     TypeScript type definitions (IDE support)
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# INSTALL & RUN
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# npm install                Install all dependencies from package.json
+# npm run dev                Start development server (http://localhost:5173)
+# npm run build              Build optimized production bundle to dist/
+# npm run preview            Preview production build locally
+# npm run lint               Run ESLint checks
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# WHAT YOU DON'T NEED
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# No backend server           100% client-side
+# No database                 localStorage for persistence
+# No API keys                 Demo data is synthetic
+# No .env file                No environment variables needed
+# No Docker                   Just Node.js and npm
+# No Python                   This is a JavaScript project
+# No chart libraries           Charts are pure SVG
+# No CSS framework            Inline styles with theme tokens
+# No state management lib     React Context + hooks only
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# IF YOU WANT TO BUILD SOMETHING SIMILAR
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# 1. Start with: npm create vite@latest my-app -- --template react
+# 2. The only packages you need: react, react-dom (already included)
+# 3. Everything else — charts, themes, wallet UI, modals, tables,
+#    skeleton loading, settings persistence — is custom code in /src
+# 4. Study the /src/hooks/ folder for how React Context replaces
+#    external state libraries like Redux or Zustand
+# 5. Study /src/components/charts/ for how to build SVG charts
+#    without Chart.js, Recharts, or D3
+# 6. Study /src/styles/themes.js for how to build a theme system
+#    without Tailwind, styled-components, or CSS modules
