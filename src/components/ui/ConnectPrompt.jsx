@@ -1,5 +1,5 @@
 // ─── CONNECT PROMPT ─────────────────────────────────────────────────────────
-// Full-page prompt shown when no wallet is connected. Blocks all analytics.
+// Full-page prompt shown when no wallet is connected. Responsive for mobile.
 
 import { useTheme } from "../../hooks/useTheme";
 import { useWallet } from "../../hooks/useWallet";
@@ -15,26 +15,26 @@ export default function ConnectPrompt() {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        minHeight: "calc(100vh - 200px)",
+        minHeight: "calc(100vh - 240px)",
         textAlign: "center",
-        padding: 40,
+        padding: "24px 16px",
       }}
     >
       {/* Icon */}
       <div
         style={{
-          width: 80,
-          height: 80,
-          borderRadius: 20,
+          width: 64,
+          height: 64,
+          borderRadius: 16,
           background: T.surfaceAlt,
           border: `1px solid ${T.border}`,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          marginBottom: 28,
+          marginBottom: 20,
         }}
       >
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
           <rect x="2" y="6" width="20" height="14" rx="3" stroke={T.textMuted} strokeWidth="1.5" />
           <path d="M6 6V5a4 4 0 018 0v1" stroke={T.textMuted} strokeWidth="1.5" strokeLinecap="round" />
           <circle cx="17" cy="13.5" r="2" fill={T.textMuted} />
@@ -45,7 +45,7 @@ export default function ConnectPrompt() {
       <h2
         style={{
           margin: 0,
-          fontSize: 22,
+          fontSize: 20,
           fontWeight: 900,
           color: T.text,
           letterSpacing: "-0.02em",
@@ -57,11 +57,11 @@ export default function ConnectPrompt() {
       {/* Description */}
       <p
         style={{
-          margin: "12px 0 0",
-          fontSize: 14,
+          margin: "10px 0 0",
+          fontSize: 13,
           color: T.textSub,
           lineHeight: 1.6,
-          maxWidth: 420,
+          maxWidth: 360,
         }}
       >
         Connect a wallet to view your trading analytics, P&L performance,
@@ -73,20 +73,20 @@ export default function ConnectPrompt() {
         onClick={openWalletModal}
         disabled={connecting}
         style={{
-          marginTop: 28,
-          padding: "14px 36px",
+          marginTop: 24,
+          padding: "12px 32px",
           borderRadius: 12,
           border: "none",
           background: T.text,
           color: T.bg,
-          fontSize: 15,
+          fontSize: 14,
           fontWeight: 800,
           cursor: connecting ? "wait" : "pointer",
           fontFamily: "inherit",
           display: "flex",
           alignItems: "center",
-          gap: 10,
-          transition: "opacity 0.15s, transform 0.15s",
+          gap: 8,
+          transition: "opacity 0.15s",
           opacity: connecting ? 0.6 : 1,
         }}
         onMouseEnter={(e) => {
@@ -96,7 +96,7 @@ export default function ConnectPrompt() {
           e.currentTarget.style.opacity = connecting ? "0.6" : "1";
         }}
       >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
           <rect x="2" y="6" width="20" height="14" rx="3" stroke="currentColor" strokeWidth="1.8" />
           <path d="M6 6V5a4 4 0 018 0v1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
           <circle cx="17" cy="13.5" r="2" fill="currentColor" />
@@ -104,36 +104,36 @@ export default function ConnectPrompt() {
         {connecting ? "Connecting..." : "Connect Wallet"}
       </button>
 
-      {/* Features preview */}
+      {/* Features preview — 2 columns on mobile */}
       <div
         style={{
-          marginTop: 48,
+          marginTop: 32,
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
-          gap: 12,
-          maxWidth: 560,
+          gridTemplateColumns: "repeat(2, 1fr)",
+          gap: 8,
+          maxWidth: 400,
           width: "100%",
         }}
       >
         {[
-          { icon: "◈", label: "Portfolio Overview", desc: "Real-time P&L tracking" },
-          { icon: "≡", label: "Trade Journal", desc: "Annotated trade history" },
-          { icon: "◎", label: "Risk Analytics", desc: "Drawdown & risk metrics" },
-          { icon: "⏱", label: "Time Analysis", desc: "Performance by time" },
+          { icon: "◈", label: "Portfolio", desc: "P&L tracking" },
+          { icon: "≡", label: "Journal", desc: "Trade history" },
+          { icon: "◎", label: "Risk", desc: "Drawdown metrics" },
+          { icon: "⏱", label: "Time", desc: "Performance" },
         ].map((f) => (
           <div
             key={f.label}
             style={{
               background: T.surface,
               border: `1px solid ${T.border}`,
-              borderRadius: 12,
-              padding: "16px 14px",
+              borderRadius: 10,
+              padding: "12px 10px",
               textAlign: "center",
             }}
           >
-            <div style={{ fontSize: 22, marginBottom: 8, opacity: 0.5 }}>{f.icon}</div>
-            <div style={{ fontSize: 12, fontWeight: 700, color: T.text, marginBottom: 3 }}>{f.label}</div>
-            <div style={{ fontSize: 10, color: T.textMuted }}>{f.desc}</div>
+            <div style={{ fontSize: 18, marginBottom: 6, opacity: 0.5 }}>{f.icon}</div>
+            <div style={{ fontSize: 11, fontWeight: 700, color: T.text, marginBottom: 2 }}>{f.label}</div>
+            <div style={{ fontSize: 9, color: T.textMuted }}>{f.desc}</div>
           </div>
         ))}
       </div>
@@ -141,16 +141,16 @@ export default function ConnectPrompt() {
       {/* Security note */}
       <p
         style={{
-          marginTop: 32,
-          fontSize: 11,
+          marginTop: 24,
+          fontSize: 10,
           color: T.textMuted,
           display: "flex",
           alignItems: "center",
-          gap: 6,
+          gap: 5,
         }}
       >
-        <span style={{ fontSize: 14 }}>🔒</span>
-        Your keys stay in your wallet. We never request signing permissions.
+        <span style={{ fontSize: 12 }}>🔒</span>
+        Your keys stay in your wallet.
       </p>
     </div>
   );

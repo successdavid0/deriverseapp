@@ -384,6 +384,6 @@ const cardStyle = (T) => ({
 
 const grid2 = {
   display: "grid",
-  gridTemplateColumns: "1fr 1fr",
+  gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
   gap: 16,
 };

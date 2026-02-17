@@ -20,13 +20,15 @@ export default function AlertBanner() {
     <div
       style={{
         position: "fixed",
-        top: 16,
-        right: 16,
+        top: 12,
+        right: 12,
+        left: 12,
         zIndex: 1200,
         display: "flex",
         flexDirection: "column",
         gap: 8,
-        maxWidth: 360,
+        maxWidth: 380,
+        marginLeft: "auto",
       }}
     >
       {alerts.map((alert) => {

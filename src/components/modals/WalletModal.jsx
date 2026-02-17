@@ -29,10 +29,10 @@ export default function WalletModal() {
         background: "rgba(0,0,0,0.75)",
         backdropFilter: "blur(8px)",
         display: "flex",
-        alignItems: "center",
+        alignItems: "flex-end",
         justifyContent: "center",
         zIndex: 1000,
-        padding: 20,
+        padding: 0,
         animation: "fadeIn 0.15s ease",
       }}
       onClick={(e) => {
@@ -43,15 +43,15 @@ export default function WalletModal() {
         style={{
           background: T.surface,
           border: `1px solid ${T.border}`,
-          borderRadius: 20,
+          borderRadius: "20px 20px 0 0",
           padding: 0,
           width: "100%",
-          maxWidth: 480,
-          maxHeight: "85vh",
+          maxWidth: 520,
+          maxHeight: "90vh",
           overflow: "hidden",
           display: "flex",
           flexDirection: "column",
-          boxShadow: `0 24px 80px rgba(0,0,0,0.6)`,
+          boxShadow: `0 -8px 40px rgba(0,0,0,0.4)`,
         }}
       >
         {/* Header */}

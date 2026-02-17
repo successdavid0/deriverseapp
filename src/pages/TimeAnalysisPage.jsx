@@ -249,7 +249,7 @@ export default function TimeAnalysisPage() {
           style={{
             marginTop: 14,
             display: "grid",
-            gridTemplateColumns: "repeat(7,1fr)",
+            gridTemplateColumns: "repeat(auto-fill, minmax(60px, 1fr))",
             gap: 6,
           }}
         >
@@ -302,7 +302,7 @@ export default function TimeAnalysisPage() {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "1fr 1fr",
+          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
           gap: 16,
         }}
       >
